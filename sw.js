@@ -1,12 +1,12 @@
-const CACHE_NAME = 'marginalia-pwa-v2';
+const CACHE_NAME = 'marginalia-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/icon-1024.png'
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './icon-1024.png'
 ];
 
 self.addEventListener('install', event => {
