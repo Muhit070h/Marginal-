@@ -696,8 +696,10 @@ function authScreen(){
   const email=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40)+'@users.marginalia.app';
   const{data,error}=isNew?await sb.auth.signUp({email,password,options:{data:{username:name}}}):await sb.auth.signInWithPassword({email,password});
   if(error||!data.session){
-   if(isNew&&data.user&&!data.session)return toast('Account created, but email confirmation is enabled. Turn off Confirm email in Supabase Authentication settings, then try logging in.');
-   return toast(isNew?'Couldn’t create it. The name may be taken.':'Wrong name or password');
+   if(error)console.error(error);const m=error?.message||'';
+   return toast(!error||/not confirmed/i.test(m)?'“Confirm email” is still on. Turn it off in Supabase and delete this user there.':
+    /invalid login/i.test(m)?'Wrong name or password, or the account doesn’t exist yet.':
+    /already registered/i.test(m)?'That name is taken. Log in instead.':'Server: '+m);
   }
   try{await enter(data.user,isNew)}catch(err){console.error(err);toast('Signed in, but couldn’t load data.')}
  };
